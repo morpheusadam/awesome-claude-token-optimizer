@@ -1,0 +1,28 @@
+{
+  "model": "sonnet",
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "15",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "MAX_MCP_OUTPUT_TOKENS": "15000",
+    "BASH_MAX_OUTPUT_LENGTH": "20000"
+  },
+  "skillListingMaxDescChars": 250,
+  "skillOverrides": {
+    "some-rarely-used-skill": "name-only",
+    "another-niche-skill": "name-only"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python ~/.claude/token-optimizer/model_router.py", "timeout": 10 },
+          { "type": "command", "command": "python ~/.claude/token-optimizer/budget.py hook", "timeout": 15 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "rtk hook claude" } ] }
+    ]
+  },
+  "statusLine": { "type": "command", "command": "python ~/.claude/token-optimizer/budget.py statusline" }
+}
