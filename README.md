@@ -1,19 +1,21 @@
 # Awesome Claude Token Optimizer
 
-### Super token optimization for Claude and Claude Code, without losing a single bit of output quality
+### Spend fewer tokens in Claude Code without giving up capability: a playbook, two small hooks and an A/B script
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Awesome](https://img.shields.io/badge/awesome-list-fc60a8.svg)](#)
 [![Claude Code](https://img.shields.io/badge/for-Claude%20Code-d97757.svg)](https://docs.claude.com/en/docs/claude-code)
 
-Claude Code limits (Pro, Max, API bills) run out fast when every prompt, tool result and idle skill is re-read on every turn.
-This repo is a **field-tested playbook plus working hooks** to cut Claude token usage and cost while keeping answer quality the same.
-Everything here comes from a real audit of a heavy daily Claude Code setup (about 55k calls, 32M tokens in the audited window), not from guesses.
+**What it is:** a set of notes and working scripts for Claude Code users who keep hitting usage limits. It covers model routing (Sonnet by default, Opus only when needed), earlier auto-compact, trimming the skill list, condensing command output, and a daily budget readout.
+**Who it is for:** Claude Code users on Pro/Max, and anyone watching an Anthropic API bill.
 
-> **The rule behind every tip:** remove waste, never remove capability. We route work to the cheapest model that can do it well,
-> shrink noisy tool output, trim idle context, and measure with A/B runs. If a technique cost quality or did not save money, it is listed under [What did NOT work](docs/08-what-did-not-work.md).
+Limits run out fast when every prompt, tool result and idle skill is re-read on every turn.
+The numbers below come from an audit of the author's own heavy daily setup (about 55k calls, 32M tokens in the audited window), so treat them as one real data point and re-measure on your own work.
 
-## Where the tokens actually go (from our audit)
+> **The rule behind every tip:** remove waste, never remove capability. Route work to the cheapest model that can do it well,
+> shrink noisy tool output, trim idle context, and measure with A/B runs. Techniques that cost quality or did not save money are listed under [What did NOT work](docs/08-what-did-not-work.md).
+
+## Where the tokens went (author's audit)
 
 | Finding | Number |
 |---|---|
