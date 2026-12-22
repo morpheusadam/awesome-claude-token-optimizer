@@ -92,3 +92,15 @@ Issues and PRs welcome: add a measured technique with before/after numbers and a
 ## License
 
 MIT. Third-party tools linked here keep their own licenses ([list](docs/10-tools-and-licenses.md)).
+
+<!-- jala:footer:start -->
+---
+
+### Connect & support
+
+- Website: [bineret.com](https://bineret.com)
+- Telegram: [@Bineretweb](https://t.me/Bineretweb)
+- GitHub: [@morpheusadam](https://github.com/morpheusadam)
+
+If this project is useful to you, a star helps other people find it.
+<!-- jala:footer:end -->
