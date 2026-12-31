@@ -31,7 +31,7 @@ The numbers below come from an audit of the author's own heavy daily setup (abou
 | # | Technique | Typical effect | Quality risk | Guide |
 |---|---|---|---|---|
 | 1 | **Default to Sonnet, escalate to Opus only for judgement** (hook router + `!opus` / `!sonnet`) | Largest single saving | None: hard parts still get Opus | [01](docs/01-model-routing.md) |
-| 2 | **Auto-compact earlier** (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=15`) with *compact instructions* | Stops 1M-token turns | None if instructions list what to keep | [02](docs/02-context-management.md) |
+| 2 | **Auto-compact earlier** (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=25`) with *compact instructions* | Stops 1M-token turns | None if instructions list what to keep | [02](docs/02-context-management.md) |
 | 3 | **Trim the skill list** (`skillOverrides: name-only`, `skillListingMaxDescChars`) | Smaller fixed baseline | None: skills still load on demand | [03](docs/03-skill-trimming.md) |
 | 4 | **Condense command output** with [RTK](https://github.com/rtk-ai/rtk) (PreToolUse hook) | 60-90% on noisy commands, 27.8% overall for us | None: signal kept, noise dropped | [04](docs/04-output-condensing.md) |
 | 5 | **Keep big outputs out of the chat** with [context-mode](https://github.com/mksglu/context-mode) (index + search) | Large on log/web/JSON heavy work | None | [04](docs/04-output-condensing.md) |
@@ -40,6 +40,8 @@ The numbers below come from an audit of the author's own heavy daily setup (abou
 | 8 | **Trim memory injection** (fewer observations/sessions re-injected at start) | Smaller baseline | Low: keep work-state lists | [06](docs/06-memory-and-handoff.md) |
 | 9 | **Daily per-project budget + status line** (`hooks/budget.py`) | Visibility, no surprise limits | None | [07](docs/07-budget-tracking.md) |
 | 10 | **Measure with fair A/B** before keeping any tool | Prevents adding tools that cost more | n/a | [09](docs/09-benchmark-method.md) |
+
+> **Updated December 2026:** the auto-compact value moved from 15 to 25 after 15 caused repeated compactions on a heavy setup ([why](docs/02-context-management.md)). Memory index limits and direct handling of long outputs were added to the guides.
 
 ## Quick start (5 minutes)
 
